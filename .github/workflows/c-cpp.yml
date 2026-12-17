@@ -25,6 +25,10 @@ jobs:
 
       - name: Build Itemzflow
         run: |
+          echo "=== Root Makefile ==="
+          cat Makefile
+          echo "=== itemzflow/build.sh ==="
+          cat itemzflow/build.sh
           make
 
       - name: Upload PKG Artifact
