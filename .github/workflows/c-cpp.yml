@@ -1,0 +1,27 @@
+name: Build Itemzflow PS4 PKG
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: openorbis/ubuntu:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Itemzflow
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload PKG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Itemzflow-PL-1.09
+          path: "**/*.pkg"
