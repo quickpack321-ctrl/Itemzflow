@@ -30,9 +30,20 @@ jobs:
 
       - name: Build Itemzflow
         run: |
+          echo "=== Zawartosc glownego katalogu ==="
+          ls -la
+          echo "=== Zawartosc itemzflow ==="
+          ls -la itemzflow
           cd itemzflow
-          chmod +x build.sh
-          ./build.sh
+          if [ -f "build.sh" ]; then
+            chmod +x build.sh
+            ./build.sh
+          elif [ -f "Makefile" ]; then
+            make
+          else
+            find .. -maxdepth 3 -name "Makefile" -o -name "build.sh"
+            exit 1
+          fi
 
       - name: Upload PKG Artifact
         uses: actions/upload-artifact@v4
