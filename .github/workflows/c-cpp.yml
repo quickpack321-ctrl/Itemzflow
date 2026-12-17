@@ -21,29 +21,11 @@ jobs:
           sudo mkdir -p /opt/OpenOrbis-PS4-Toolchain
           sudo tar -xzf sdk.tar.gz -C /opt/OpenOrbis-PS4-Toolchain
           echo "OO_PS4_TOOLCHAIN=/opt/OpenOrbis-PS4-Toolchain" >> $GITHUB_ENV
-
-      - name: Fetch Missing Libraries
-        run: |
-          if [ ! -d "libyaml-cpp" ]; then
-            git clone https://github.com/jbeder/yaml-cpp.git libyaml-cpp
-          fi
+          echo "ORBISDEV=/opt/OpenOrbis-PS4-Toolchain" >> $GITHUB_ENV
 
       - name: Build Itemzflow
         run: |
-          echo "=== Zawartosc build.sh ==="
-          cat itemzflow/build.sh
-          echo "=== Zawartosc glownego katalogu ==="
-          ls -la
-          echo "=== Budowanie glownego projektu ==="
-          if [ -f "build.sh" ]; then
-            chmod +x build.sh
-            ./build.sh
-          elif [ -f "Makefile" ]; then
-            make
-          else
-            cd itemzflow
-            make
-          fi
+          make
 
       - name: Upload PKG Artifact
         uses: actions/upload-artifact@v4
