@@ -23,13 +23,17 @@ jobs:
           echo "OO_PS4_TOOLCHAIN=/opt/OpenOrbis-PS4-Toolchain" >> $GITHUB_ENV
           echo "ORBISDEV=/opt/OpenOrbis-PS4-Toolchain" >> $GITHUB_ENV
 
+      - name: Fetch Missing Libraries
+        run: |
+          if [ ! -d "libyaml-cpp" ]; then
+            git clone https://github.com/jbeder/yaml-cpp.git libyaml-cpp
+          fi
+
       - name: Build Itemzflow
         run: |
-          echo "=== Root Makefile ==="
-          cat Makefile
-          echo "=== itemzflow/build.sh ==="
-          cat itemzflow/build.sh
-          make
+          cd itemzflow
+          chmod +x build.sh
+          ./build.sh
 
       - name: Upload PKG Artifact
         uses: actions/upload-artifact@v4
